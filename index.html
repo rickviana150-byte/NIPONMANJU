@@ -82443,7 +82443,7 @@ mx=nx*k-nz*sw;mz=nz*k+nx*sw;if(low&&d<10){mx-=nx;mz-=nz}
 if(d<12&&b.cd<=0){const a=face+(Math.random()-.5)*.22;eShot(b.x+Math.sin(a)*.6,b.z+Math.cos(a)*.6,a,b.team);b.cd=1+Math.random()*.7}}
 const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
 let pk=0;if(gel>1&&b.team===1){const gx=gravPend.x-b.x,gz=gravPend.z-b.z,gd=Math.hypot(gx,gz);if(gd<8.5){const ramp=Math.min(1,(gel-1)/2.6),fall=1-gd/8.5;pk=ramp*(.35+.65*fall);const sp=(1.5+8*ramp)*(.4+fall)*dt;if(gd>.5){b.x+=gx/gd*sp+(-gz/gd)*sp*.55;b.z+=gz/gd*sp+(gx/gd)*sp*.55}}}
-b.pk=pk;const mkm=stunned?0:1;const sl=ulLentoBot(b)*glLento(b);b.x+=mx*6.2*dt*(1-pk)*mkm*sl;b.z+=mz*6.2*dt*(1-pk)*mkm*sl;
+b.pk=pk;const mkm=stunned?0:1;const sl=ulLentoBot(b)*glLento(b);b.x+=mx*4.8*dt*(1-pk)*mkm*sl;b.z+=mz*4.8*dt*(1-pk)*mkm*sl;
 for(const p of pil){const dx=b.x-p.x,dz=b.z-p.z,dd=Math.hypot(dx,dz),m=p.r+.45;if(dd<m&&dd>.001){b.x=p.x+dx/dd*m;b.z=p.z+dz/dd*m}}
 for(const o of bots)if(o!==b&&o.alive){const dx=b.x-o.x,dz=b.z-o.z,dd=Math.hypot(dx,dz);if(dd<.9&&dd>.001){b.x+=dx/dd*(.9-dd)*.5;b.z+=dz/dd*(.9-dd)*.5}}
 if(pDead<=0&&pInv<=0){const dx=b.x-pl.position.x,dz=b.z-pl.position.z,dd=Math.hypot(dx,dz);if(dd<.9&&dd>.001){b.x=pl.position.x+dx/dd*.9;b.z=pl.position.z+dz/dd*.9}}
@@ -82775,8 +82775,8 @@ function loop(now){requestAnimationFrame(loop);const dt=window.__paused?0:Math.m
 const time=now/1000;gem.rotation.y=time*2;gem.position.y=1+Math.sin(time*3)*.2;
 if(run){
 let ix=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+joy.x,iz=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0)+joy.z;if(pDead>0||pFrz>0){ix=iz=0;jmp=false}if(pFrz>0)v.set(0,0);if(pDead>0)pStun=pKx=pKz=0;if(pStun>0){pStun-=dt;ix=iz=0;jmp=false;v.set(0,0)}if(pKx||pKz){pl.position.x+=pKx*dt;pl.position.z+=pKz*dt;pKx*=Math.max(0,1-6*dt);pKz*=Math.max(0,1-6*dt);if(Math.abs(pKx)+Math.abs(pKz)<.05)pKx=pKz=0}if(whl||ulS){ix=iz=0;jmp=false;v.set(0,0)}if(mel>=0&&mIdx===4)jmp=false;
-if(aiming){if(!aimMouse){arx+=ix*8*dt;arz+=iz*8*dt}const al=Math.hypot(arx,arz);if(al>AIMMAX){arx*=AIMMAX/al;arz*=AIMMAX/al}else if(al<AIMMIN&&al>0){arx*=AIMMIN/al;arz*=AIMMIN/al}v.multiplyScalar(1-12*dt)}else{const mq=mel>=0?.6:1;v.x+=ix*30*dt*mq;v.y+=iz*30*dt*mq;v.multiplyScalar(1-3*dt)}
-const vmax=mel>=0?9:6.2,vl=v.length();if(vl>vmax)v.multiplyScalar(Math.max(vmax/vl,1-8*dt));
+if(aiming){if(!aimMouse){arx+=ix*8*dt;arz+=iz*8*dt}const al=Math.hypot(arx,arz);if(al>AIMMAX){arx*=AIMMAX/al;arz*=AIMMAX/al}else if(al<AIMMIN&&al>0){arx*=AIMMIN/al;arz*=AIMMIN/al}v.multiplyScalar(1-12*dt)}else{const mq=mel>=0?.6:1;v.x+=ix*24*dt*mq;v.y+=iz*24*dt*mq;v.multiplyScalar(1-3*dt)}
+const vmax=mel>=0?7:4.8,vl=v.length();if(vl>vmax)v.multiplyScalar(Math.max(vmax/vl,1-8*dt));
 {const sl=ulLento()*(arM?.55:1);pl.position.x+=v.x*dt*sl;pl.position.z+=v.y*dt*sl}
 if(gm){const sp=Math.min(v.length()/9,1);if(mel>=0){let da=mAng+mYaw-gm.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));gm.rotation.y+=da*Math.min(1,dt*28)}else if(atk>=0&&atkAng!==null){let da=atkAng-gm.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));gm.rotation.y+=da*Math.min(1,dt*12)}else if(aiming){let da=Math.atan2(arx,arz)-gm.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));gm.rotation.y+=da*Math.min(1,dt*14)}else if(bAng!==null){let da=bAng-gm.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));gm.rotation.y+=da*Math.min(1,dt*14)}else if(lookAng!==null){let da=lookAng-gm.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));gm.rotation.y+=da*Math.min(1,dt*16)}else if(sp>.05){let da=Math.atan2(v.x,v.y)-gm.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));gm.rotation.y+=da*Math.min(1,dt*12)}gm.position.y=-.6-jdrop+Math.cos(ph)**2*.09*wsp*(1-airT)}
 for(const p of pil){const dx=pl.position.x-p.x,dz=pl.position.z-p.z,d=Math.hypot(dx,dz),m=p.r+.1;
